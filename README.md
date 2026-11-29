@@ -15,6 +15,16 @@ Set-Location -LiteralPath 'C:\Users\Dell\OneDrive\Documents\ChatGPT\cataract det
 
 Then open <http://127.0.0.1:8501>. The batch file trains the model if the saved model file is missing. To retrain after replacing or adding images, run `train_model.py` from the project folder with your installed Python environment, then relaunch the app.
 
+## Deploy to Vercel
+
+This repo has Vercel Python function entry points in `api/` and a root rewrite in `vercel.json`. The model weights are bundled with the prediction function; `requirements.txt` supplies NumPy and Pillow. No environment variables or external model API key are required.
+
+1. Import `sviii09/LensTrack` from GitHub in Vercel.
+2. Use the repository root as the Root Directory, Framework Preset `Other`, and leave Build Command and Output Directory empty.
+3. Leave Environment Variables empty and click **Deploy**.
+
+Images are compressed in the browser to stay under Vercel's default request limit before being sent for inference. The image is not saved. Visit scores stay in that browser's local storage and do not sync across devices. For a shared timeline, add a database later.
+
 ## What it does
 
 - Extracts simple grayscale histogram, spatial brightness, and color features from each image.
@@ -22,7 +32,7 @@ Then open <http://127.0.0.1:8501>. The batch file trains the model if the saved 
 - Uses an 80/20 holdout grouped by filename source stem to reduce leakage between near-duplicate exports. Accuracy, sensitivity, specificity, and a confusion matrix are saved with the model.
 - Scores a new image as an `immature` or `mature` folder pattern and plots its mature-pattern probability over dated visits for the same pseudonymous ID.
 - Shows “Early-like”, “Intermediate-like”, or “Mature-like” visualization zones based only on probability cutoffs. These are not validated cataract phases, medical stages, or forecasts.
-- Saves only the visit date, pseudonymous ID, predicted label, and score in `data/visits.json`. Uploaded image bytes are discarded after inference. The app binds only to `127.0.0.1`.
+- Saves visit dates, pseudonymous IDs, predicted labels, and scores in the browser's local storage. The ID and date stay in the browser; uploaded image bytes are sent only for scoring and discarded after inference.
 
 ## Important limits
 

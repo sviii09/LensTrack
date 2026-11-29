@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "/api/index" }
+  ],
+  "functions": {
+    "api/*.py": {
+      "includeFiles": "model/cataract_baseline.json",
+      "excludeFiles": "train/**"
+    }
+  }
+}
