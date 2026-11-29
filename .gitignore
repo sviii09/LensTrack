@@ -1,0 +1,9 @@
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example
+
+# Per-user visit history and generated Python cache
+data/visits.json
+__pycache__/
+*.py[cod]
