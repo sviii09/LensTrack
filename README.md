@@ -9,7 +9,7 @@ The Codex desktop Python runtime on this computer already includes NumPy and Pil
 To launch from PowerShell, paste these two lines. This works even if PowerShell starts in `C:\Windows\System32` and avoids executable call-operator syntax:
 
 ```powershell
-Set-Location -LiteralPath 'C:\Users\Dell\OneDrive\Documents\ChatGPT\cataract detection'
+Set-Location -LiteralPath 'C:\Users\xxxx\xxxxx\xxxx\cataract detection'
 .\run_app.bat
 ```
 
