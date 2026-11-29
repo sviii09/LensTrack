@@ -17,10 +17,10 @@ Then open <http://127.0.0.1:8501>. The batch file trains the model if the saved 
 
 ## Deploy to Vercel
 
-This repo has Vercel Python function entry points in `api/` and a root rewrite in `vercel.json`. The model weights are bundled with the prediction function; `requirements.txt` supplies NumPy and Pillow. No environment variables or external model API key are required.
+This repo serves the UI from `public/index.html` and uses Vercel Python functions in `api/` for metrics and prediction. `vercel.json` sets the static output directory and bundles the model weights with the functions; `requirements.txt` supplies NumPy and Pillow. No environment variables or external model API key are required.
 
 1. Import `sviii09/LensTrack` from GitHub in Vercel.
-2. Use the repository root as the Root Directory, Framework Preset `Other`, and leave Build Command and Output Directory empty.
+2. Use the repository root as the Root Directory and Framework Preset `Other`. Leave Build Command empty; `vercel.json` sets the Output Directory to `public`.
 3. Leave Environment Variables empty and click **Deploy**.
 
 Images are compressed in the browser to stay under Vercel's default request limit before being sent for inference. The image is not saved. Visit scores stay in that browser's local storage and do not sync across devices. For a shared timeline, add a database later.

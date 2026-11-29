@@ -1,8 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    { "source": "/", "destination": "/api/index" }
-  ],
+  "outputDirectory": "public",
   "functions": {
     "api/*.py": {
       "includeFiles": "model/cataract_baseline.json",
